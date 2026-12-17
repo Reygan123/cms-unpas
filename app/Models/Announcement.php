@@ -11,7 +11,7 @@ class Announcement extends Model
 
     protected $fillable = [
         'judul', 'slug', 'kategori', 'tanggal_publikasi', 'ringkasan',
-        'konten', 'lampiran', 'penulis', 'is_pinned',
+        'konten', 'lampiran', 'link', 'penulis', 'is_pinned',
     ];
 
     protected $casts = [

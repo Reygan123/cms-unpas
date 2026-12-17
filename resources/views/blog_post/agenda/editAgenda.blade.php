@@ -82,7 +82,7 @@
             <input
               name="yt"
               value="{{ old('yt', $agenda->yt) }}"
-              type="text"
+              type="url"
               class="mt-1 block w-full p-2 border-2 border-gray-300 rounded-md focus:outline-none focus:ring focus:border-[#034833]"
               placeholder="Youtube video link" />
           </div>
@@ -95,7 +95,7 @@
             <input
               name="register_link"
               value="{{ old('register_link', $agenda->register_link) }}"
-              type="text"
+              type="url"
               class="mt-1 block w-full p-2 border-2 border-gray-300 rounded-md focus:outline-none focus:ring focus:border-[#034833]"
               placeholder="Link for registration" />
           </div>

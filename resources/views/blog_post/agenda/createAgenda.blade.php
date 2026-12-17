@@ -75,7 +75,7 @@
             <label class="block text-sm font-medium text-gray-700">Link Youtube</label>
             <input
               name="yt"
-              type="text"
+              type="url"
               class="mt-1 block w-full p-2 border-2 border-gray-300 rounded-md focus:outline-none focus:ring focus:border-[#034833]"
               placeholder="Youtube video link" />
           </div>
@@ -87,7 +87,7 @@
             <label class="block text-sm font-medium text-gray-700">Register Link</label>
             <input
               name="register_link"
-              type="text"
+              type="url"
               class="mt-1 block w-full p-2 border-2 border-gray-300 rounded-md focus:outline-none focus:ring focus:border-[#034833]"
               placeholder="Link for registration" />
           </div>

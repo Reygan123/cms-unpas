@@ -55,6 +55,14 @@
                     @enderror
                 </div>
                 <div class="flex flex-col gap-1 mb-5">
+                    <label for="link">Link Tujuan (Opsional)</label>
+                    <input type="url" name="link" id="link" value="{{ old('link') }}" placeholder="https://contoh.com/formulir"
+                        class="block w-full mt-1 text-sm focus:border-[#5676ff] focus:outline-none focus:shadow-outline-purple form-input border-gray-300 border-2 p-2 rounded-md" />
+                    @error('link')
+                        <small class="text-red-500"><i>{{ $message }}</i></small>
+                    @enderror
+                </div>
+                <div class="flex flex-col gap-1 mb-5">
                     <label for="tanggal_publikasi">Tanggal Publikasi</label>
                     <input type="date" name="tanggal_publikasi" value="{{ old('tanggal_publikasi') }}"
                         class="block w-full mt-1 text-sm focus:border-[#5676ff] focus:outline-none focus:shadow-outline-purple form-input border-gray-300 border-2 p-2 rounded-md" />

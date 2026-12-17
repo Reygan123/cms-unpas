@@ -35,6 +35,7 @@ class AnnouncementController extends Controller
             'ringkasan' => 'nullable|string',
             'konten' => 'required|string',
             'lampiran' => 'nullable|mimes:pdf,jpg,jpeg,png|max:5120',
+            'link' => 'nullable|url:http,https|max:2048',
             'penulis' => 'nullable|string|max:255',
             'is_pinned' => 'boolean',
         ]);
@@ -65,6 +66,7 @@ class AnnouncementController extends Controller
             'ringkasan' => 'nullable|string',
             'konten' => 'required|string',
             'lampiran' => 'nullable|mimes:pdf,jpg,jpeg,png|max:5120',
+            'link' => 'nullable|url:http,https|max:2048',
             'penulis' => 'nullable|string|max:255',
             'is_pinned' => 'boolean',
         ]);

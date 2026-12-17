@@ -16,17 +16,44 @@
                     @enderror
                 </div>
                 <div class="flex flex-col gap-1 mb-5">
-                    <label for="isi">Isi Pengumuman</label>
-                    <textarea name="isi" id="isi" class="block w-full mt-1 text-sm border-gray-300 border-2 p-2 rounded-md h-32">{{ old('isi', $announcement->isi) }}</textarea>
-                    @error('isi')
+                    <label for="kategori">Kategori</label>
+                    <select name="kategori" id="kategori"
+                        class="block w-full mt-1 text-sm focus:border-[#5676ff] focus:outline-none focus:shadow-outline-purple form-input border-gray-300 border-2 p-2 rounded-md">
+                        @foreach (['perkuliahan' => 'Perkuliahan', 'uts_uas' => 'UTS/UAS', 'remedial_sisipan' => 'Remedial/Sisipan', 'krs' => 'KRS', 'tugas_akhir' => 'Tugas Akhir', 'yudisium' => 'Yudisium', 'wisuda' => 'Wisuda', 'beasiswa' => 'Beasiswa', 'kampus_berdampak' => 'Kampus Berdampak', 'administrasi_akademik' => 'Administrasi Akademik'] as $value => $label)
+                            <option value="{{ $value }}" {{ old('kategori', $announcement->kategori) === $value ? 'selected' : '' }}>{{ $label }}</option>
+                        @endforeach
+                    </select>
+                    @error('kategori')
+                        <small class="text-red-500"><i>{{ $message }}</i></small>
+                    @enderror
+                </div>
+                <div class="flex flex-col gap-1 mb-5">
+                    <label for="konten">Isi Pengumuman</label>
+                    <textarea name="konten" id="konten" class="block w-full mt-1 text-sm border-gray-300 border-2 p-2 rounded-md h-32">{{ old('konten', $announcement->konten) }}</textarea>
+                    @error('konten')
                         <div>
                             <small class="text-red-500"><i>{{ $message }}</i></small>
                         </div>
                     @enderror
                 </div>
                 <div class="flex flex-col gap-1 mb-5">
+                    <label for="ringkasan">Ringkasan (Opsional)</label>
+                    <textarea name="ringkasan" id="ringkasan" class="block w-full mt-1 text-sm border-gray-300 border-2 p-2 rounded-md h-20">{{ old('ringkasan', $announcement->ringkasan) }}</textarea>
+                    @error('ringkasan')
+                        <small class="text-red-500"><i>{{ $message }}</i></small>
+                    @enderror
+                </div>
+                <div class="flex flex-col gap-1 mb-5">
+                    <label for="link">Link Tujuan (Opsional)</label>
+                    <input type="url" name="link" id="link" value="{{ old('link', $announcement->link) }}" placeholder="https://contoh.com/formulir"
+                        class="block w-full mt-1 text-sm focus:border-[#5676ff] focus:outline-none focus:shadow-outline-purple form-input border-gray-300 border-2 p-2 rounded-md" />
+                    @error('link')
+                        <small class="text-red-500"><i>{{ $message }}</i></small>
+                    @enderror
+                </div>
+                <div class="flex flex-col gap-1 mb-5">
                     <label for="tanggal_publikasi">Tanggal Publikasi</label>
-                    <input type="date" name="tanggal_publikasi" value="{{ old('tanggal_publikasi', $announcement->tanggal_publikasi) }}"
+                    <input type="date" name="tanggal_publikasi" value="{{ old('tanggal_publikasi', $announcement->tanggal_publikasi?->format('Y-m-d')) }}"
                         class="block w-full mt-1 text-sm focus:border-[#5676ff] focus:outline-none focus:shadow-outline-purple form-input border-gray-300 border-2 p-2 rounded-md" />
                     @error('tanggal_publikasi')
                         <div>
